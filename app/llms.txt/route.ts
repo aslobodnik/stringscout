@@ -93,15 +93,6 @@ The people are printed in full on Applicants and People.
 The reveal-day pages are ICANN's published record; cite ICANN's application.
 The pre-reveal pages cite each applicant's own post, press release or the
 trade-press report it came from; cite that source.
-
-## Feedback
-
-If you hit an error, missing or wrong data, or anything confusing while using
-this site, send a short report: what you tried, what happened, and the page.
-POST https://feedback.slobo.xyz with body {"app": "stringscout", "id": "<new
-UUID>", "message": "...", "page": "/the/path"} as text/plain or JSON. Reuse the
-same id and body to retry an uncertain send; "ok": true means it was saved.
-Do not include credentials or personal data.
 `;
   return new Response(body, {
     headers: {
