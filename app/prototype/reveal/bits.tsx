@@ -12,8 +12,11 @@ export const ENTITIES = "/applicants";
 export const PEOPLE = "/people";
 
 export const TAG = "label !text-[9px]";
-export const LINK =
-  "cursor-pointer underline decoration-rule underline-offset-2 hover:decoration-gold transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-gold";
+// Short names, defined in globals.css: these print thousands of times a
+// page, and spelled out as utilities they pushed the strings table past the
+// 2 MB of HTML Google reads. The underline colour stays a utility so a
+// picked name's decoration-gold meets it in the same layer as before.
+export const LINK = "c-link decoration-rule hover:decoration-gold";
 export const TH = "label !tracking-[0.06em] sm:!tracking-[0.18em] text-ink-soft pb-2 pr-4 font-medium whitespace-nowrap text-left";
 export const DASH = <span className="text-ink-soft">—</span>;
 
@@ -82,7 +85,7 @@ export function Hover({ tip, className = "", children }: { tip: (cut: boolean) =
 }
 
 // a name that may be cut short by its column and sits beside a tip
-export const FIT = "inline-block max-w-full align-bottom";
+export const FIT = "c-fit";
 
 // An application's replacement. Knocked out, it is struck through and carries
 // the number of applications that knock it out; hovering names them. None
@@ -157,7 +160,7 @@ export function StringLink({ a }: { a: MockApp }) {
     <Link
       href={`${STRINGS}?by=string&q=${encodeURIComponent(`.${a.uLabel ?? a.tld}`)}`}
       scroll={false}
-      className={`whitespace-nowrap hover:text-gold transition-colors duration-200 ease-in-out ${a.setSize > 1 ? "text-oxblood font-medium" : ""}`}
+      className={`c-str hover:text-gold ${a.setSize > 1 ? "text-oxblood font-medium" : ""}`}
     >
       <Shown a={a} />
       {a.setSize > 1 && <sup className="ml-0.5">{a.setSize}</sup>}

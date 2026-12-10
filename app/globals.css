@@ -75,6 +75,31 @@ body {
   font-family: var(--font-oldstandard), serif;
 }
 
+/* Short names for the class runs the big tables print on every line
+   (app/prototype/reveal). Spelled out as utilities they were three quarters
+   of the strings page's markup, and put it past the 2 MB of HTML Google
+   reads. In the components layer, so a utility beside one still wins. */
+@layer components {
+  .c-link {
+    @apply cursor-pointer underline underline-offset-2 transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-gold;
+  }
+  .c-fit {
+    @apply inline-block max-w-full align-bottom;
+  }
+  .c-str {
+    @apply whitespace-nowrap transition-colors duration-200 ease-in-out;
+  }
+  .c-line {
+    @apply grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-4 lg:grid-cols-[8rem_minmax(0,1fr)_12rem];
+  }
+  .c-fade {
+    @apply transition-opacity duration-200 ease-in-out;
+  }
+  .c-row {
+    @apply border-t border-rule-faint align-top scroll-mt-4 target:bg-paper-deep [content-visibility:auto] [contain-intrinsic-size:auto_2.5rem];
+  }
+}
+
 /* Engraver's screens for the round rule, ink on paper: one per block, in a
    fixed order, so a block is told by its cut and never by a shade. */
 .ink-hatch {

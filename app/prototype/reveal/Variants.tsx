@@ -35,8 +35,7 @@ const INPUT =
   "border border-ink bg-transparent px-3 h-10 text-base sm:text-sm w-full placeholder:text-ink-soft focus:border-gold focus:outline-none transition-colors duration-200 ease-in-out";
 // replacement, applicant, parent: the head and every line share it
 // minmax(0,1fr): a long applicant name truncates instead of widening the column
-const LINE =
-  "grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-4 lg:grid-cols-[8rem_minmax(0,1fr)_12rem]";
+const LINE = "c-line";
 
 // the heads that sort: the string A to Z, or its applications, most first
 type SortKey = "string" | "apps";
@@ -377,7 +376,7 @@ const Row = memo(function Row({
   return (
     <tr
       id={`s-${r.tld}`}
-      className="border-t border-rule-faint align-top row-press scroll-mt-4 target:bg-paper-deep [content-visibility:auto] [contain-intrinsic-size:auto_2.5rem]"
+      className="c-row row-press"
       style={pressDelay(Math.min(vi * 22, 500))}
     >
       <td className="py-2 pr-2 sm:pr-4 font-medium whitespace-nowrap">
@@ -404,7 +403,7 @@ const Row = memo(function Row({
           return (
             <div
               key={a.id}
-              className={`${LINE} ${li ? "mt-1.5" : ""} ${dim ? "opacity-40" : ""} transition-opacity duration-200 ease-in-out`}
+              className={`${LINE} c-fade${li ? " mt-1.5" : ""}${dim ? " opacity-40" : ""}`}
             >
               <span className="[overflow-wrap:anywhere]">
                 {/* a switched application used its replacement; the cell
