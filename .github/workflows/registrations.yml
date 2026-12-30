@@ -1,0 +1,43 @@
+name: Refresh nTLDData registrations
+on:
+  schedule:
+    - cron: '23 14 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: registrations
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check every other Wednesday, or on manual runs
+        id: schedule
+        run: |
+          anchor=$(date -u -d 2026-12-30 +%s)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || (( ($(date -u +%s) - anchor) / 604800 % 2 == 0 )); then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.schedule.outputs.due == 'true'
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        if: steps.schedule.outputs.due == 'true'
+        with:
+          node-version: 24
+      - name: Validate and publish changed counts
+        if: steps.schedule.outputs.due == 'true'
+        run: |
+          node scripts/refresh-registrations.mjs
+          file=data/existing-tlds/registration-counts.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "data: refresh ntlddata registration counts"
+          git pull --rebase origin main
+          git push origin HEAD:main
